@@ -4,7 +4,7 @@ SayReady works on your phone. We don’t collect anything about you, and we can�
 
 ## What we collect
 
-Nothing. There is no account, and the app doesn’t send us anything.
+Nothing. There is no account, and the app doesn’t send us your texts, recordings or results.
 
 ## What stays on your phone
 
@@ -16,7 +16,11 @@ If you make backups of your iPhone, such as with iCloud, Apple’s backup can co
 
 ## When the app uses the internet
 
-Practicing works without the internet. Playing the voices, comparing and recognizing your words all happen on the phone. If you choose to download another voice or language, your phone downloads it from Apple, Google or the maker of the phone, and their rules apply.
+Practicing works without the internet. Playing the voices, comparing and recognizing your words all happen on the phone.
+
+The Library has a page called More online, with more scenes to practice. When you open or refresh it, or open one of its scenes, the app loads them from our website, apps.mynewwish.com. Like every website, it is told your IP address and which file is loaded, so also which scene you open. The app sends nothing else about you: not what you search for, add, write or say. We don’t keep records of these visits.
+
+If you choose to download another voice or language, your phone downloads it from Apple, Google or the maker of the phone, and their rules apply.
 
 ## What the app asks permission for
 
@@ -28,7 +32,7 @@ You can say no to each of them. Without the microphone you can still listen.
 
 ## Other companies
 
-None. The app has no ads, no statistics and no tracking.
+Our website is run by Cloudflare, which handles the visits described above for us. The app has no ads, no statistics and no tracking.
 
 ## Deleting your data
 
