@@ -7,5 +7,10 @@
   "color": "#C9284F",
   "platforms": ["ios", "android"],
   "stores": { "appStore": null, "googlePlay": null },
-  "screenshots": []
+  "screenshots": [
+    { "file": "1", "alt": { "en": "Your turn: the star listens while you say a sentence", "zh": "轮到你了：你说句子时，星星在听" } },
+    { "file": "2", "alt": { "en": "Overview: what sounds good, and one pause to improve", "zh": "总览：哪些听起来不错，以及一处可以改进的停顿" } },
+    { "file": "3", "alt": { "en": "Your pitch line next to the line of the voice you practice with", "zh": "你的音调线和配对声音的音调线" } },
+    { "file": "4", "alt": { "en": "The Library with scenes such as travel, shopping and meetings", "zh": "素材库：旅行、购物、会议等场景" } }
+  ]
 }

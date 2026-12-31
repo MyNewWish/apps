@@ -15,3 +15,7 @@ The final texts, the privacy policy, common questions and about five screenshots
 - [ ] Five screenshots for each language, with descriptions
 - [ ] The Chinese is checked by a fluent reader
 - [ ] The addresses are in the app and in both store listings
+
+## Comments
+
+**2026-12-30:** Four screenshots for each language are in, taken with `website-pictures.sh` of the app repo, while the page still says "Coming soon". The home screen is left out, because it shows the least. The texts still need the final check.
