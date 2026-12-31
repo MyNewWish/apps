@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { marked } from 'marked';
 import { langParam, languages, type Language } from './languages.ts';
 
@@ -42,6 +42,16 @@ export function readApps(): App[] {
     const folder = join(appsFolder, id);
     return { ...(JSON.parse(readFileSync(join(folder, 'app.json'), 'utf8')) as AppFile), id, folder };
   });
+}
+
+/** The app's own files, by their address below the app. Hidden files, such as those of the Mac, don't count. */
+export function dataFiles(folder: string): string[] {
+  const data = join(folder, 'data');
+  if (!existsSync(data)) return [];
+  return readdirSync(data, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
+    .map((entry) => relative(data, join(entry.parentPath, entry.name)).split(sep).join('/'))
+    .sort();
 }
 
 /** One of the app's texts as HTML. */

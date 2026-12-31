@@ -4,3 +4,4 @@
 /sayready/support/
 /zh/sayready/privacy/
 /zh/sayready/support/
+/sayready/scenes/v1/index.json

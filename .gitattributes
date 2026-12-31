@@ -1,0 +1,2 @@
+# The files of the apps are served byte for byte, so git may not change their line ends.
+apps/*/data/** -text

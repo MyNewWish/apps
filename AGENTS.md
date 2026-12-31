@@ -19,6 +19,8 @@ This is the website apps.mynewwish.com. Each app is one folder in `apps/`; the s
 | `support.en.md`, `support.zh.md` | Questions that users ask, each as a `##` heading, with the answer |
 | `privacy.en.md`, `privacy.zh.md` | The privacy policy |
 | `icon.png` | Square, 512 × 512 |
+| `data/` (optional) | Files that the app loads, served unchanged: `data/a/b.json` is at `/<app>/a/b.json`. There is no common format. Add the addresses that installed apps use to `apps/addresses.txt` |
+| `check.ts` (optional) | The app's own check of `data/`. `npm run check` runs it in the app's folder. It writes one line for each problem, such as `data/a/b.json: is empty`, and then ends with an exit code other than 0 |
 | `screenshots/en-1.png`, `zh-1.png`, … | Upright phone screenshots. Each needs a line in `app.json`: `{ "file": "1", "alt": { "en": "…", "zh": "…" } }`, where `alt` says what the picture shows. The list may be empty until the app is in a store |
 
 - Texts are Markdown with `##` headings, without pictures or HTML. The page adds the title, the icon and the contact address.
@@ -28,6 +30,7 @@ This is the website apps.mynewwish.com. Each app is one folder in `apps/`; the s
 ## Rules
 
 - **Never change or remove an address.** Stores and installed apps use them for years. `apps/addresses.txt` lists them: add lines, but never change or remove one, also not to make a check pass.
+- **Don't edit `apps/sayready/data/`.** Its scenes are made and checked in the private repo of the app, and copied here as a whole.
 - Nothing from other sites: no trackers, statistics, fonts or scripts. No page may need JavaScript.
 - No personal data: no private email addresses, names of people or account numbers. The contact is `support@mynewwish.com`. One exception: if a store shows a person as the seller of the app, the privacy policy has to name the same person. Ask the developer first.
 - This repo is public. Don't write about unreleased plans, costs or accounts.

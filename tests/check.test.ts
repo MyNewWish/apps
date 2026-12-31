@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { PNG, addressesOf, appsFolder, buildFolder, completeApp, picture, run, type Files } from './helpers.ts';
@@ -40,6 +40,10 @@ const broken: [problem: string, files: Files, file: string, message: string][] =
   ['a link that leads nowhere', { ...completeApp(), 'en.md': 'See [this](/nowhere/).' }, 'en.md', '/nowhere/'],
   ['a link with a script', { ...completeApp(), 'en.md': 'See [this](javascript:alert).' }, 'en.md', 'javascript:'],
   ['a private email address', { ...completeApp(), 'support.en.md': 'Write to someone@example.com.' }, 'support.en.md', 'someone@example.com'],
+  ['a file with the address of a page', { ...completeApp(), 'data/privacy/index.json': '{}' }, 'data/privacy/index.json', 'address'],
+  ['a file with the address of the icon', { ...completeApp(), 'data/icon.png': PNG }, 'data/icon.png', 'address'],
+  ['a file that is a page', { ...completeApp(), 'data/more.html': '<p>' }, 'data/more.html', 'page'],
+  ['a file name that is no address', { ...completeApp(), 'data/my list.json': '{}' }, 'data/my list.json', 'a–z'],
   ['no icon', without('icon.png'), 'icon.png', 'is missing'],
   ['an icon that is not a PNG', { ...completeApp(), 'icon.png': 'GIF89a' }, 'icon.png', 'PNG'],
   ['an icon that is not square', { ...completeApp(), 'icon.png': picture(512, 256) }, 'icon.png', '512 × 512'],
@@ -104,6 +108,64 @@ describe('addresses that must always exist', () => {
     const { ok, output } = checkFolder(folder);
     expect(ok).toBe(false);
     expect(output).toContain('/other/privacy/');
+  });
+});
+
+describe('files that an app loads', () => {
+  const list = { ...completeApp(), 'data/lists/v1/index.json': '{}' };
+
+  test('a file on the list of addresses has to be in data/', () => {
+    const folder = appsFolder({ sample: list });
+    appendFileSync(join(folder, 'addresses.txt'), '/sample/lists/v1/index.json\n');
+    expect(checkFolder(folder)).toMatchObject({ ok: true });
+    rmSync(join(folder, 'sample/data/lists/v1/index.json'));
+    const { ok, output } = checkFolder(folder);
+    expect(ok).toBe(false);
+    expect(output).toContain('/sample/lists/v1/index.json');
+  });
+
+  test("the app's own check runs with the others, in the folder of the app", () => {
+    const own = "import { existsSync } from 'node:fs';\nif (!existsSync('data/list.json')) { console.error('data/list.json: where is it?'); process.exitCode = 1; }\n";
+    expect(check({ ...completeApp(), 'check.ts': own, 'data/list.json': '{}' })).toMatchObject({ ok: true });
+    const { ok, output } = check({ ...completeApp(), 'check.ts': own });
+    expect(ok).toBe(false);
+    expect(output).toContain('sample/data/list.json: where is it?');
+  });
+
+  test('an own check that breaks is a problem too', () => {
+    const { ok, output } = check({ ...completeApp(), 'check.ts': 'process.exit(3);' });
+    expect(ok).toBe(false);
+    expect(output).toContain('sample/check.ts: ');
+  });
+});
+
+describe("SayReady's own check of its scenes", () => {
+  const sayReady = join(import.meta.dirname, '../apps/sayready');
+  const scenes = 'sayready/data/scenes/v1';
+  /** A copy of the real app, changed by [change]. */
+  const checkCopy = (change: (folder: string) => void) => {
+    const folder = appsFolder({ sayready: {} });
+    cpSync(sayReady, join(folder, 'sayready'), { recursive: true });
+    change(folder);
+    return checkFolder(folder);
+  };
+
+  test('the real scenes pass', () => {
+    expect(checkCopy(() => {})).toMatchObject({ ok: true });
+  });
+
+  test.each<[string, (folder: string) => void, string]>([
+    ['a file of the index is missing', (folder) => rmSync(join(folder, scenes, 'scenes-2.json')), 'scenes-2.json'],
+    ['a file was changed without the index', (folder) => appendFileSync(join(folder, scenes, 'scenes-1.json'), ' '), 'checksum'],
+    ['a file is not in the index', (folder) => writeFileSync(join(folder, scenes, 'scenes-9.json'), '{}'), 'scenes-9.json'],
+    ['the index is broken', (folder) => writeFileSync(join(folder, scenes, 'index.json'), '{'), 'index.json'],
+    ['the index names no file', (folder) => writeFileSync(join(folder, scenes, 'index.json'), '{ "categories": [], "files": [] }'), 'index.json'],
+    ['v1 is gone', (folder) => rmSync(join(folder, scenes), { recursive: true }), 'scenes/v1'],
+  ])('fails when %s', (_, change, message) => {
+    const { ok, output } = checkCopy(change);
+    expect(ok).toBe(false);
+    expect(output).toContain('sayready/data/scenes/v1');
+    expect(output).toContain(message);
   });
 });
 

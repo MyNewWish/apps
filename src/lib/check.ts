@@ -1,8 +1,9 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import { permanentAddresses, storeAddresses } from './addresses.ts';
-import { appIds, appsFolder, pngSize, screenshotFile, topics } from './apps.ts';
+import { appIds, appsFolder, dataFiles, pngSize, screenshotFile, topics } from './apps.ts';
 import { languages, pageOf, supportAddress } from './languages.ts';
 
 export interface Problem {
@@ -34,6 +35,10 @@ function checkAddresses(): Problem[] {
     ...listed
       .filter((address) => !ids.includes(pageOf(address).split('/')[1]!))
       .map((address) => ({ file, message: `${address} must exist forever, but its app folder is gone; bring the folder back` })),
+    ...listed
+      .filter((address) => !address.endsWith('/') && ids.includes(address.split('/')[1]!))
+      .filter((address) => !dataFiles(join(appsFolder, address.split('/')[1]!)).includes(address.split('/').slice(2).join('/')))
+      .map((address) => ({ file, message: `${address} must exist forever, but isn't in data/ of its app` })),
   ];
 }
 
@@ -51,7 +56,33 @@ function checkApp(id: string): Problem[] {
   const icon = checkPicture('icon.png');
   if (icon && (icon.width !== 512 || icon.height !== 512)) report('icon.png', `must be 512 × 512, but is ${icon.width} × ${icon.height}`);
   checkAppFile();
+  checkData();
+  runOwnCheck();
   return problems;
+
+  function checkData() {
+    const taken = [...topics, 'icon.png', 'screenshots', 'index.html'] as string[];
+    for (const file of dataFiles(folder)) {
+      if (!file.split('/').every((part) => /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(part))) {
+        report(`data/${file}`, 'the name is part of the address, so use only a–z, 0–9, ., _ and -');
+      }
+      if (taken.includes(file.split('/')[0]!)) report(`data/${file}`, 'has an address that the site uses itself');
+      else if (/\.html?$/i.test(file)) report(`data/${file}`, 'is a page; data/ is only for files that the app loads');
+    }
+  }
+
+  /** Every line it writes is a problem, such as "data/list.json: is empty". */
+  function runOwnCheck() {
+    if (!existsSync(join(folder, 'check.ts'))) return;
+    const result = spawnSync(process.execPath, ['check.ts'], { cwd: folder, encoding: 'utf8' });
+    if (result.status === 0) return;
+    const lines = (result.stdout + result.stderr).split('\n').filter((line) => line.trim());
+    if (lines.length === 0) return report('check.ts', `stopped with the code ${result.status}`);
+    for (const line of lines) {
+      const [, file, message] = /^(\S+): (.*)$/.exec(line) ?? [undefined, 'check.ts', line];
+      report(file!, message!);
+    }
+  }
 
   function checkText(file: string) {
     if (!existsSync(join(folder, file))) return report(file, 'is missing');

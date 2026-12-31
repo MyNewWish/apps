@@ -132,3 +132,12 @@ test('the build fails when an address that must always exist is missing', () => 
   expect(ok).toBe(false);
   expect(output).toContain('/first/scenes/v1/index.json');
 });
+
+test('the files in data/ come out byte for byte under the address of the app', () => {
+  const list = '{\r\n  "name": "文件"\r\n}';
+  const bytes = Buffer.from([0, 255, 13, 10, 128]);
+  const site = build({ first: { ...completeApp(), 'data/lists/v1/index.json': list, 'data/sound.bin': bytes, 'data/.DS_Store': 'x' } });
+  expect(site.bytes('/first/lists/v1/index.json').toString()).toBe(list);
+  expect(site.bytes('/first/sound.bin').equals(bytes)).toBe(true);
+  expect(site.addresses()).not.toContain('/first/.DS_Store');
+});

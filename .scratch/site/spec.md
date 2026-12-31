@@ -76,7 +76,7 @@ apps/<app>/
   icon.png
   screenshots/      en-1.png …, zh-1.png …
   data/             optional: the app's own files
-  check.*           optional: the app's own check of data/
+  check.ts          optional: the app's own check of data/
 ```
 
 ```json
