@@ -1,0 +1,42 @@
+{
+  "id": "interview-for-a-new-job",
+  "version": 1,
+  "parts": [
+    {
+      "id": "talk-to-the-recruiter",
+      "title": "Talk to the recruiter",
+      "sentences": [
+        "Hello, this is Daniel, and yes, I have a few minutes now.",
+        "I saw your ad last week, and it sounded just like me.",
+        "At the moment, I plan deliveries for a furniture store.",
+        "I'm looking for a bigger team and new tasks.",
+        "Tuesday at ten would suit me very well.",
+        "Will the interview be by video or in your office?"
+      ]
+    },
+    {
+      "id": "show-your-experience",
+      "title": "Show your experience",
+      "sentences": [
+        "Thank you for inviting me today.",
+        "I've planned deliveries for four years, up to sixty a day.",
+        "Last winter, a storm closed the main road for two days.",
+        "I called every customer myself and found a new date for each of them.",
+        "In the end, we lost only one order.",
+        "I stay calm when plans change, and I like to find a way."
+      ]
+    },
+    {
+      "id": "agree-on-the-details",
+      "title": "Agree on the details",
+      "sentences": [
+        "Could you tell me what salary you have in mind for this job?",
+        "That's a little less than I was hoping for.",
+        "Is there room to talk about it after the first six months?",
+        "I have to give my company four weeks' notice.",
+        "So I could start at the beginning of March.",
+        "When will you make your decision?"
+      ]
+    }
+  ]
+}

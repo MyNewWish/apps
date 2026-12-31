@@ -1,0 +1,49 @@
+{
+  "id": "roosevelt-first-inaugural",
+  "version": 1,
+  "parts": [
+    {
+      "id": "fear-itself",
+      "title": "Fear itself",
+      "sentences": [
+        "This is preeminently the time to speak the truth, the whole truth, frankly and boldly.",
+        "Nor need we shrink from honestly facing conditions in our country today.",
+        "This great Nation will endure as it has endured, will revive and will prosper.",
+        "So, first of all, let me assert my firm belief that the only thing we have to fear is fear itself."
+      ]
+    },
+    {
+      "id": "more-than-money",
+      "title": "More than money",
+      "sentences": [
+        "Yet our distress comes from no failure of substance.",
+        "We are stricken by no plague of locusts.",
+        "Nature still offers her bounty and human efforts have multiplied it.",
+        "Happiness lies not in the mere possession of money.",
+        "It lies in the joy of achievement, in the thrill of creative effort."
+      ]
+    },
+    {
+      "id": "action-now",
+      "title": "Action now",
+      "sentences": [
+        "This Nation asks for action, and action now.",
+        "Our greatest primary task is to put people to work.",
+        "This is no unsolvable problem if we face it wisely and courageously.",
+        "There are many ways in which it can be helped, but it can never be helped merely by talking about it.",
+        "We must act and act quickly."
+      ]
+    },
+    {
+      "id": "the-courage-we-need",
+      "title": "The courage we need",
+      "sentences": [
+        "I favor as a practical policy the putting of first things first.",
+        "For the trust reposed in me I will return the courage and the devotion that befit the time.",
+        "I can do no less.",
+        "We do not distrust the future of essential democracy.",
+        "The people of the United States have not failed."
+      ]
+    }
+  ]
+}

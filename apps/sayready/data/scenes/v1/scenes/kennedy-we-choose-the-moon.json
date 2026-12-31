@@ -1,0 +1,51 @@
+{
+  "id": "kennedy-we-choose-the-moon",
+  "version": 1,
+  "parts": [
+    {
+      "id": "a-brief-first-lecture",
+      "title": "A brief first lecture",
+      "sentences": [
+        "I appreciate your president having made me an honorary visiting professor.",
+        "And I will assure you that my first lecture will be very brief.",
+        "We meet at a college noted for knowledge, in a city noted for progress, in a state noted for strength.",
+        "The greater our knowledge increases, the greater our ignorance unfolds."
+      ]
+    },
+    {
+      "id": "fifty-years-of-history",
+      "title": "History in fifty years",
+      "sentences": [
+        "Only five years ago man learned to write and use a cart with wheels.",
+        "The printing press came this year.",
+        "Newton explored the meaning of gravity.",
+        "Last month electric lights and telephones and automobiles and airplanes became available.",
+        "This is a breathtaking pace."
+      ]
+    },
+    {
+      "id": "why-the-moon",
+      "title": "Why the moon?",
+      "sentences": [
+        "But why, some say, the moon?",
+        "Why choose this as our goal?",
+        "And they may well ask why climb the highest mountain?",
+        "Why, 35 years ago, fly the Atlantic?",
+        "Why does Rice play Texas?",
+        "We choose to go to the moon in this decade and do the other things.",
+        "Not because they are easy, but because they are hard."
+      ]
+    },
+    {
+      "id": "space-is-there",
+      "title": "Space is there",
+      "sentences": [
+        "I don't think we ought to waste any money, but I think we ought to do the job.",
+        "But it will be done.",
+        "And it will be done before the end of this decade.",
+        "Well, space is there, and we're going to climb it.",
+        "And the moon and the planets are there, and new hopes for knowledge and peace are there."
+      ]
+    }
+  ]
+}

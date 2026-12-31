@@ -1,0 +1,36 @@
+{
+  "id": "lincoln-gettysburg-address",
+  "version": 1,
+  "parts": [
+    {
+      "id": "a-new-nation",
+      "title": "A new nation",
+      "sentences": [
+        "Four score and seven years ago our fathers brought forth, on this continent, a new nation.",
+        "Conceived in Liberty, and dedicated to the proposition that all men are created equal.",
+        "Now we are engaged in a great civil war.",
+        "We are met on a great battle-field of that war.",
+        "It is altogether fitting and proper that we should do this."
+      ]
+    },
+    {
+      "id": "what-they-did-here",
+      "title": "What they did here",
+      "sentences": [
+        "But, in a larger sense, we can not dedicate, we can not consecrate, we can not hallow, this ground.",
+        "The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract.",
+        "The world will little note, nor long remember what we say here, but it can never forget what they did here."
+      ]
+    },
+    {
+      "id": "a-new-birth-of-freedom",
+      "title": "A new birth of freedom",
+      "sentences": [
+        "It is rather for us to be here dedicated to the great task remaining before us.",
+        "That we here highly resolve that these dead shall not have died in vain.",
+        "That this nation, under God, shall have a new birth of freedom.",
+        "And that government of the people, by the people, for the people, shall not perish from the earth."
+      ]
+    }
+  ]
+}

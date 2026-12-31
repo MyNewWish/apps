@@ -1,0 +1,42 @@
+{
+  "id": "at-the-hair-salon",
+  "version": 1,
+  "parts": [
+    {
+      "id": "make-an-appointment",
+      "title": "Make an appointment",
+      "sentences": [
+        "Hi, I'd like to make an appointment for a haircut.",
+        "Do you have anything free on Saturday morning?",
+        "Half past ten works well for me.",
+        "I've never been to your salon before.",
+        "How much is a cut without coloring?",
+        "Great, see you on Saturday."
+      ]
+    },
+    {
+      "id": "say-what-you-want",
+      "title": "Say what you want",
+      "sentences": [
+        "I'd like it shorter, but not too short.",
+        "Please take off about an inch at the back.",
+        "I have a photo here of what I'm thinking of.",
+        "Do you think that would suit my hair?",
+        "I don't have much time in the morning, so it should be easy to style.",
+        "Please leave the front as it is."
+      ]
+    },
+    {
+      "id": "look-in-the-mirror",
+      "title": "Look in the mirror",
+      "sentences": [
+        "It looks really nice from the front.",
+        "Could you show me the back, please?",
+        "The left side seems a little longer than the right.",
+        "Would you mind taking a bit more off there?",
+        "Now it's perfect, thank you so much.",
+        "Can I book the next appointment with you right away?"
+      ]
+    }
+  ]
+}

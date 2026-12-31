@@ -1,0 +1,40 @@
+{
+  "id": "johnson-we-shall-overcome",
+  "version": 1,
+  "parts": [
+    {
+      "id": "a-turning-point",
+      "title": "A turning point",
+      "sentences": [
+        "I speak tonight for the dignity of man and the destiny of democracy.",
+        "There is no cause for pride in what has happened in Selma.",
+        "But there is cause for hope and for faith in our democracy in what is happening here tonight.",
+        "There is only an American problem.",
+        "And we are met here tonight as Americans."
+      ]
+    },
+    {
+      "id": "the-right-to-vote",
+      "title": "The right to vote",
+      "sentences": [
+        "The most basic right of all was the right to choose your own leaders.",
+        "Many of the issues of civil rights are very complex and most difficult.",
+        "But about this there can and should be no argument.",
+        "Every American citizen must have an equal right to vote.",
+        "There is no reason which can excuse the denial of that right."
+      ]
+    },
+    {
+      "id": "the-time-is-now",
+      "title": "The time is now",
+      "sentences": [
+        "This time, on this issue, there must be no delay, no hesitation and no compromise with our purpose.",
+        "We have already waited a hundred years and more, and the time for waiting is gone.",
+        "But even if we pass this bill, the battle will not be over.",
+        "Their cause must be our cause too.",
+        "And we shall overcome.",
+        "The time of justice has now come."
+      ]
+    }
+  ]
+}

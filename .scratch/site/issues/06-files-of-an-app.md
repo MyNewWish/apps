@@ -19,3 +19,4 @@ An app can bring its own files and its own check. SayReady's practice scenes are
 ## Comments
 
 - 2026-12-30: The address that must always exist is the file `/sayready/scenes/v1/index.json`, because the app only knows this one and finds the others in it. The first files are copied by hand; the command that opens a pull request is still to be made where the app is made.
+- 2026-12-30: The format changed before any app was released: the index lists the scenes without their sentences, and each scene has a file of its own. The address of the index is the same.

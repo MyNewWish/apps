@@ -155,11 +155,11 @@ describe("SayReady's own check of its scenes", () => {
   });
 
   test.each<[string, (folder: string) => void, string]>([
-    ['a file of the index is missing', (folder) => rmSync(join(folder, scenes, 'scenes-2.json')), 'scenes-2.json'],
-    ['a file was changed without the index', (folder) => appendFileSync(join(folder, scenes, 'scenes-1.json'), ' '), 'checksum'],
-    ['a file is not in the index', (folder) => writeFileSync(join(folder, scenes, 'scenes-9.json'), '{}'), 'scenes-9.json'],
+    ['a file of the index is missing', (folder) => rmSync(join(folder, scenes, 'scenes/reagan-challenger.json')), 'reagan-challenger.json'],
+    ['a file was changed without the index', (folder) => appendFileSync(join(folder, scenes, 'scenes/at-the-hair-salon.json'), ' '), 'checksum'],
+    ['a file is not in the index', (folder) => writeFileSync(join(folder, scenes, 'scenes/unknown.json'), '{}'), 'unknown.json'],
     ['the index is broken', (folder) => writeFileSync(join(folder, scenes, 'index.json'), '{'), 'index.json'],
-    ['the index names no file', (folder) => writeFileSync(join(folder, scenes, 'index.json'), '{ "categories": [], "files": [] }'), 'index.json'],
+    ['the index names no scene', (folder) => writeFileSync(join(folder, scenes, 'index.json'), '{ "categories": [], "scenes": [] }'), 'index.json'],
     ['v1 is gone', (folder) => rmSync(join(folder, scenes), { recursive: true }), 'scenes/v1'],
   ])('fails when %s', (_, change, message) => {
     const { ok, output } = checkCopy(change);

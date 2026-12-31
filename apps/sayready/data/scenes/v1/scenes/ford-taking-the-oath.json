@@ -1,0 +1,38 @@
+{
+  "id": "ford-taking-the-oath",
+  "version": 1,
+  "parts": [
+    {
+      "id": "a-little-straight-talk",
+      "title": "A little straight talk",
+      "sentences": [
+        "This is an hour of history that troubles our minds and hurts our hearts.",
+        "Not an inaugural address, not a fireside chat, not a campaign speech.",
+        "Just a little straight talk among friends.",
+        "And I intend it to be the first of many."
+      ]
+    },
+    {
+      "id": "president-of-all",
+      "title": "President of all the people",
+      "sentences": [
+        "I have not sought this enormous responsibility, but I will not shirk it.",
+        "Those who nominated and confirmed me as Vice President were my friends and are my friends.",
+        "We cannot stand still or slip backwards.",
+        "We must go forward now together."
+      ]
+    },
+    {
+      "id": "truth-is-the-glue",
+      "title": "Truth is the glue",
+      "sentences": [
+        "I believe that truth is the glue that holds government together.",
+        "That bond, though strained, is unbroken at home and abroad.",
+        "My fellow Americans, our long national nightmare is over.",
+        "Our Constitution works; our great Republic is a government of laws and not of men.",
+        "Here the people rule.",
+        "God helping me, I will not let you down."
+      ]
+    }
+  ]
+}

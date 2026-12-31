@@ -1,0 +1,42 @@
+{
+  "id": "talk-to-your-professor",
+  "version": 1,
+  "parts": [
+    {
+      "id": "ask-about-the-topic",
+      "title": "Ask about the topic",
+      "sentences": [
+        "Good afternoon, Professor Lee, is this a good time?",
+        "I'm in your history class on Monday mornings.",
+        "I have a question about the final paper.",
+        "I'd like to write about how trains changed small towns.",
+        "Is that topic too broad for ten pages?",
+        "Maybe I could look at just one town instead."
+      ]
+    },
+    {
+      "id": "ask-for-more-time",
+      "title": "Ask for more time",
+      "sentences": [
+        "I wanted to talk to you about the deadline.",
+        "I was sick last week, and I couldn't get to the library.",
+        "I've finished the first half, and I brought it with me.",
+        "Would it be possible to hand it in three days later?",
+        "I can show you a note from my doctor.",
+        "Thank you, I'll send it to you by Friday evening."
+      ]
+    },
+    {
+      "id": "understand-the-grade",
+      "title": "Understand the grade",
+      "sentences": [
+        "Thank you for your comments on my paper.",
+        "I was hoping for a better grade, and I'd like to understand it.",
+        "Could you show me where my argument is weak?",
+        "So I should explain my sources in more detail.",
+        "What would you do differently in the introduction?",
+        "That helps me a lot for the next paper."
+      ]
+    }
+  ]
+}

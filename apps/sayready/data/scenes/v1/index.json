@@ -1,56 +1,210 @@
 {
-    "categories": [
-        {
-            "id": "work",
-            "name": "Work",
-            "translations": {
-                "zh-Hans": "工作"
-            }
-        },
-        {
-            "id": "travel",
-            "name": "Travel",
-            "translations": {
-                "zh-Hans": "旅行"
-            }
-        },
-        {
-            "id": "daily-life",
-            "name": "Daily life",
-            "translations": {
-                "zh-Hans": "日常生活"
-            }
-        },
-        {
-            "id": "social",
-            "name": "Social",
-            "translations": {
-                "zh-Hans": "社交"
-            }
-        },
-        {
-            "id": "study",
-            "name": "Study",
-            "translations": {
-                "zh-Hans": "学习"
-            }
-        },
-        {
-            "id": "speeches",
-            "name": "Speeches",
-            "translations": {
-                "zh-Hans": "演讲"
-            }
+  "categories": [
+    { "id": "work", "name": "Work", "translations": { "zh-Hans": "工作" } },
+    { "id": "travel", "name": "Travel", "translations": { "zh-Hans": "旅行" } },
+    { "id": "daily-life", "name": "Daily life", "translations": { "zh-Hans": "日常生活" } },
+    { "id": "social", "name": "Social", "translations": { "zh-Hans": "社交" } },
+    { "id": "study", "name": "Study", "translations": { "zh-Hans": "学习" } },
+    { "id": "speeches", "name": "Speeches", "translations": { "zh-Hans": "演讲" } }
+  ],
+  "scenes": [
+    {
+      "id": "interview-for-a-new-job",
+      "version": 1,
+      "checksum": "32480873",
+      "category": "work",
+      "title": "Interview for a new job",
+      "purpose": "Talk about your experience and agree on the next steps",
+      "description": "Job interview, hiring, recruiter, application, career change, strengths, experience, salary, pay, start date",
+      "translations": { "zh-Hans": { "title": "面试新工作", "purpose": "介绍自己的经验，并商定下一步", "description": "求职 面试 招聘 应聘 跳槽 优势 经验 薪水 工资 入职" } },
+      "parts": ["Talk to the recruiter", "Show your experience", "Agree on the details"],
+      "sentences": 18
+    },
+    {
+      "id": "at-the-hair-salon",
+      "version": 1,
+      "checksum": "b31da56c",
+      "category": "daily-life",
+      "title": "At the hair salon",
+      "purpose": "Explain the haircut you want, and fix it if it goes wrong",
+      "description": "Haircut, hairdresser, barber, stylist, appointment, trim, shorter, color, bangs, tip",
+      "translations": { "zh-Hans": { "title": "在理发店", "purpose": "说清楚想要的发型，不满意时请对方修改", "description": "理发 剪发 发型师 美发 预约 剪短 染发 刘海 小费" } },
+      "parts": ["Make an appointment", "Say what you want", "Look in the mirror"],
+      "sentences": 18
+    },
+    {
+      "id": "talk-to-your-professor",
+      "version": 1,
+      "checksum": "3a897da3",
+      "category": "study",
+      "title": "Talk to your professor",
+      "purpose": "Ask for help with a paper, and for more time to finish it",
+      "description": "University, college, office hours, teacher, essay, paper, deadline, extension, grade, feedback",
+      "translations": { "zh-Hans": { "title": "和教授谈话", "purpose": "请教论文问题，并申请延期提交", "description": "大学 老师 答疑 作业 论文 截止日期 延期 成绩 反馈" } },
+      "parts": ["Ask about the topic", "Ask for more time", "Understand the grade"],
+      "sentences": 18
+    },
+    {
+      "id": "lincoln-gettysburg-address",
+      "version": 1,
+      "checksum": "e1ae45ec",
+      "category": "speeches",
+      "title": "Lincoln: The Gettysburg Address",
+      "purpose": "Speak slowly and clearly with excerpts from a short speech of 1863",
+      "description": "Abraham Lincoln, president, famous speech, Civil War, 1863, four score and seven years ago, freedom, democracy, history",
+      "translations": {
+        "zh-Hans": {
+          "title": "林肯：葛底斯堡演说",
+          "purpose": "用 1863 年这篇短演讲的选段，练习缓慢而清晰地说话",
+          "description": "亚伯拉罕·林肯 总统 著名演讲 南北战争 内战 自由 民主 历史"
         }
-    ],
-    "files": [
-        {
-            "name": "scenes-1.json",
-            "checksum": "882cd17c"
-        },
-        {
-            "name": "scenes-2.json",
-            "checksum": "45aaba1d"
+      },
+      "parts": ["A new nation", "What they did here", "A new birth of freedom"],
+      "sentences": 12
+    },
+    {
+      "id": "roosevelt-first-inaugural",
+      "version": 1,
+      "checksum": "b1f8ddf4",
+      "category": "speeches",
+      "title": "Roosevelt: Nothing to fear but fear",
+      "purpose": "Sound calm and sure with excerpts from the inaugural address of 1933",
+      "description": "Franklin D. Roosevelt, FDR, president, famous speech, inaugural address, 1933, Great Depression, fear itself, courage, work",
+      "translations": {
+        "zh-Hans": {
+          "title": "罗斯福：唯一要恐惧的是恐惧本身",
+          "purpose": "用 1933 年就职演说的选段，练习沉着而坚定的语气",
+          "description": "富兰克林·罗斯福 总统 著名演讲 就职演说 大萧条 恐惧 勇气 工作"
         }
-    ]
+      },
+      "parts": ["Fear itself", "More than money", "Action now", "The courage we need"],
+      "sentences": 19
+    },
+    {
+      "id": "eisenhower-chance-for-peace",
+      "version": 1,
+      "checksum": "3a8580bd",
+      "category": "speeches",
+      "title": "Eisenhower: The Chance for Peace",
+      "purpose": "Practice numbers and strong contrasts with excerpts from a speech of 1953",
+      "description": "Dwight D. Eisenhower, president, famous speech, 1953, Cold War, peace, weapons, cost of war, schools, hospitals, numbers",
+      "translations": {
+        "zh-Hans": {
+          "title": "艾森豪威尔：和平的机会",
+          "purpose": "用 1953 年演讲的选段，练习数字和强烈的对比",
+          "description": "德怀特·艾森豪威尔 总统 著名演讲 冷战 和平 武器 战争的代价 学校 医院 数字"
+        }
+      },
+      "parts": ["One question above all others", "What weapons cost", "Another way to live"],
+      "sentences": 13
+    },
+    {
+      "id": "kennedy-inaugural-address",
+      "version": 1,
+      "checksum": "3c300438",
+      "category": "speeches",
+      "title": "Kennedy: Ask not",
+      "purpose": "Practice contrast and rhythm with excerpts from the inaugural address of 1961",
+      "description": "John F. Kennedy, JFK, president, famous speech, inaugural address, 1961, ask not what your country can do for you, liberty, peace",
+      "translations": {
+        "zh-Hans": {
+          "title": "肯尼迪：不要问国家能为你做什么",
+          "purpose": "用 1961 年就职演说的选段，练习对比和节奏",
+          "description": "约翰·肯尼迪 总统 著名演讲 就职演说 国家 自由 和平"
+        }
+      },
+      "parts": ["A celebration of freedom", "Stronger together", "Let us begin", "Ask not"],
+      "sentences": 18
+    },
+    {
+      "id": "kennedy-we-choose-the-moon",
+      "version": 1,
+      "checksum": "bd1d0465",
+      "category": "speeches",
+      "title": "Kennedy: We choose to go to the moon",
+      "purpose": "Practice energy and questions with excerpts from a speech of 1962",
+      "description": "John F. Kennedy, JFK, president, famous speech, Rice University, Houston, 1962, space, moon, rocket, science, university, students",
+      "translations": {
+        "zh-Hans": {
+          "title": "肯尼迪：我们选择登月",
+          "purpose": "用 1962 年演讲的选段，练习有活力的语气和提问",
+          "description": "约翰·肯尼迪 总统 著名演讲 莱斯大学 休斯敦 太空 登月 火箭 科学 学生"
+        }
+      },
+      "parts": ["A brief first lecture", "History in fifty years", "Why the moon?", "Space is there"],
+      "sentences": 21
+    },
+    {
+      "id": "johnson-we-shall-overcome",
+      "version": 1,
+      "checksum": "ad53485e",
+      "category": "speeches",
+      "title": "Johnson: We shall overcome",
+      "purpose": "Speak with conviction in excerpts from a speech of 1965 about the right to vote",
+      "description": "Lyndon B. Johnson, LBJ, president, famous speech, Congress, 1965, civil rights, right to vote, Selma, equality, justice",
+      "translations": {
+        "zh-Hans": {
+          "title": "约翰逊：我们必将胜利",
+          "purpose": "用 1965 年关于投票权的演讲选段，练习坚定有力地表达",
+          "description": "林登·约翰逊 总统 著名演讲 国会 民权 投票权 塞尔玛 平等 正义"
+        }
+      },
+      "parts": ["A turning point", "The right to vote", "The time is now"],
+      "sentences": 16
+    },
+    {
+      "id": "ford-taking-the-oath",
+      "version": 1,
+      "checksum": "9108dca9",
+      "category": "speeches",
+      "title": "Ford: Straight talk among friends",
+      "purpose": "Sound honest and modest with excerpts from the first speech as president, 1974",
+      "description": "Gerald Ford, president, famous speech, 1974, oath of office, Watergate, Nixon, long national nightmare, honesty, trust",
+      "translations": {
+        "zh-Hans": {
+          "title": "福特：朋友间的坦诚交谈",
+          "purpose": "用 1974 年就任总统后首次讲话的选段，练习真诚谦逊的语气",
+          "description": "杰拉尔德·福特 总统 著名演讲 就职宣誓 水门事件 尼克松 诚实 信任"
+        }
+      },
+      "parts": ["A little straight talk", "President of all the people", "Truth is the glue"],
+      "sentences": 14
+    },
+    {
+      "id": "reagan-challenger",
+      "version": 1,
+      "checksum": "cb355f80",
+      "category": "speeches",
+      "title": "Reagan: The Challenger crew",
+      "purpose": "Speak gently about a loss with excerpts from a speech of 1986",
+      "description": "Ronald Reagan, president, famous speech, 1986, space shuttle Challenger, astronauts, accident, mourning, condolences, comfort, children",
+      "translations": {
+        "zh-Hans": {
+          "title": "里根：悼念挑战者号机组",
+          "purpose": "用 1986 年演讲的选段，练习温和地谈论失去与哀悼",
+          "description": "罗纳德·里根 总统 著名演讲 挑战者号 航天飞机 宇航员 事故 哀悼 安慰 孩子"
+        }
+      },
+      "parts": ["A day for mourning", "To the families", "We are still pioneers", "Our journeys continue"],
+      "sentences": 19
+    },
+    {
+      "id": "reagan-tear-down-this-wall",
+      "version": 1,
+      "checksum": "fd2d0556",
+      "category": "speeches",
+      "title": "Reagan: Tear down this wall",
+      "purpose": "Practice stress and strong endings with excerpts from a speech in Berlin, 1987",
+      "description": "Ronald Reagan, president, famous speech, 1987, Berlin Wall, Brandenburg Gate, Gorbachev, Germany, Cold War, freedom",
+      "translations": {
+        "zh-Hans": {
+          "title": "里根：推倒这堵墙",
+          "purpose": "用 1987 年柏林演讲的选段，练习重音和有力的结尾",
+          "description": "罗纳德·里根 总统 著名演讲 柏林墙 勃兰登堡门 戈尔巴乔夫 德国 冷战 自由"
+        }
+      },
+      "parts": ["A message of hope", "Open this gate", "This wall will fall"],
+      "sentences": 15
+    }
+  ]
 }

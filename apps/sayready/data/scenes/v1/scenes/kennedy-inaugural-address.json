@@ -1,0 +1,48 @@
+{
+  "id": "kennedy-inaugural-address",
+  "version": 1,
+  "parts": [
+    {
+      "id": "a-celebration-of-freedom",
+      "title": "A celebration of freedom",
+      "sentences": [
+        "We observe today not a victory of party but a celebration of freedom.",
+        "Symbolizing an end as well as a beginning, signifying renewal as well as change.",
+        "The world is very different now.",
+        "We dare not forget today that we are the heirs of that first revolution."
+      ]
+    },
+    {
+      "id": "stronger-together",
+      "title": "Stronger together",
+      "sentences": [
+        "United there is little we cannot do in a host of cooperative ventures.",
+        "Divided there is little we can do.",
+        "If a free society cannot help the many who are poor, it cannot save the few who are rich."
+      ]
+    },
+    {
+      "id": "let-us-begin",
+      "title": "Let us begin",
+      "sentences": [
+        "Let us never negotiate out of fear.",
+        "But let us never fear to negotiate.",
+        "Let both sides explore what problems unite us instead of belaboring those problems which divide us.",
+        "Let both sides seek to invoke the wonders of science instead of its terrors.",
+        "All this will not be finished in the first one hundred days.",
+        "But let us begin."
+      ]
+    },
+    {
+      "id": "ask-not",
+      "title": "Ask not",
+      "sentences": [
+        "In your hands, my fellow citizens, more than mine, will rest the final success or failure of our course.",
+        "Will you join in that historic effort?",
+        "I do not shrink from this responsibility.",
+        "I welcome it.",
+        "And so, my fellow Americans: ask not what your country can do for you, ask what you can do for your country."
+      ]
+    }
+  ]
+}

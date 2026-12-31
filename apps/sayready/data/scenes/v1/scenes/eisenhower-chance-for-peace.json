@@ -1,0 +1,37 @@
+{
+  "id": "eisenhower-chance-for-peace",
+  "version": 1,
+  "parts": [
+    {
+      "id": "one-question",
+      "title": "One question above all others",
+      "sentences": [
+        "In this spring of 1953 the free world weighs one question above all others.",
+        "Today the hope of free men remains stubborn and brave, but it is sternly disciplined by experience.",
+        "No nation's security and well-being can be lastingly achieved in isolation but only in effective cooperation with fellow-nations."
+      ]
+    },
+    {
+      "id": "what-weapons-cost",
+      "title": "What weapons cost",
+      "sentences": [
+        "This world in arms is not spending money alone.",
+        "It is spending the sweat of its laborers, the genius of its scientists, the hopes of its children.",
+        "The cost of one modern heavy bomber is this: a modern brick school in more than 30 cities.",
+        "It is two fine, fully equipped hospitals.",
+        "It is some 50 miles of concrete highway.",
+        "We pay for a single fighter with a half million bushels of wheat."
+      ]
+    },
+    {
+      "id": "another-way",
+      "title": "Another way to live",
+      "sentences": [
+        "This is not a way of life at all, in any true sense.",
+        "Under the cloud of threatening war, it is humanity hanging from a cross of iron.",
+        "This is one of those times in the affairs of nations when the gravest choices must be made.",
+        "Is there no other way the world may live?"
+      ]
+    }
+  ]
+}

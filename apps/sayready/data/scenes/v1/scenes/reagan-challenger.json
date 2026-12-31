@@ -1,0 +1,49 @@
+{
+  "id": "reagan-challenger",
+  "version": 1,
+  "parts": [
+    {
+      "id": "a-day-for-mourning",
+      "title": "A day for mourning",
+      "sentences": [
+        "Today is a day for mourning and remembering.",
+        "We know we share this pain with all of the people of our country.",
+        "This is truly a national loss.",
+        "We mourn their loss as a nation together."
+      ]
+    },
+    {
+      "id": "to-the-families",
+      "title": "To the families",
+      "sentences": [
+        "But we feel the loss, and we're thinking about you so very much.",
+        "Your loved ones were daring and brave.",
+        "They had a hunger to explore the universe and discover its truths.",
+        "They wished to serve, and they did.",
+        "They served all of us."
+      ]
+    },
+    {
+      "id": "we-are-still-pioneers",
+      "title": "We are still pioneers",
+      "sentences": [
+        "We've grown used to wonders in this century.",
+        "It's hard to dazzle us.",
+        "We've grown used to the idea of space, and perhaps we forget that we've only just begun.",
+        "We're still pioneers.",
+        "The future doesn't belong to the fainthearted; it belongs to the brave."
+      ]
+    },
+    {
+      "id": "our-journeys-continue",
+      "title": "Our journeys continue",
+      "sentences": [
+        "I've always had great faith in and respect for our space program.",
+        "We don't hide our space program.",
+        "We don't keep secrets and cover things up.",
+        "We'll continue our quest in space.",
+        "Nothing ends here; our hopes and our journeys continue."
+      ]
+    }
+  ]
+}

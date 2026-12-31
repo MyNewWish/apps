@@ -102,7 +102,7 @@ apps/<app>/
 - The site serves `data/` at `/<app>/…` byte for byte, with the right type, and tells browsers and apps to ask each time if a file changed. So an index and its files always fit together.
 - An app's file can't have the address of one of the site's pages. The check refuses it.
 - An app may bring its own check. The site runs it with the others and knows nothing else about it.
-- **SayReady** will have practice scenes at `https://apps.mynewwish.com/sayready/scenes/v1/`: an `index.json` with checksums, and scene files. They are written and checked where the app is made, and one command there opens a pull request here. Nobody edits them here by hand. SayReady's check fails if the index names a missing file, a checksum is wrong, or `v1` is gone.
+- **SayReady** will have practice scenes at `https://apps.mynewwish.com/sayready/scenes/v1/`: an `index.json` that lists every scene with its checksum, and one file for each scene, `scenes/<id>.json`. They are written and checked where the app is made, and one command there opens a pull request here. Nobody edits them here by hand. SayReady's check fails if the index names a missing file, a checksum is wrong, or `v1` is gone.
 
 ### Adding an app
 

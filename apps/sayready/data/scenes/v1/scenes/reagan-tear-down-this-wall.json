@@ -1,0 +1,39 @@
+{
+  "id": "reagan-tear-down-this-wall",
+  "version": 1,
+  "parts": [
+    {
+      "id": "a-message-of-hope",
+      "title": "A message of hope",
+      "sentences": [
+        "And today I, myself, make my second visit to your city.",
+        "Behind me stands a wall that encircles the free sectors of this city.",
+        "Every man is a Berliner, forced to look upon a scar.",
+        "Yet I do not come here to lament.",
+        "For I find in Berlin a message of hope, even in the shadow of this wall."
+      ]
+    },
+    {
+      "id": "open-this-gate",
+      "title": "Open this gate",
+      "sentences": [
+        "We welcome change and openness.",
+        "For we believe that freedom and security go together.",
+        "There is one sign the Soviets can make that would be unmistakable.",
+        "Come here to this gate!",
+        "Mr. Gorbachev, open this gate!",
+        "Mr. Gorbachev, tear down this wall!"
+      ]
+    },
+    {
+      "id": "this-wall-will-fall",
+      "title": "This wall will fall",
+      "sentences": [
+        "Today thus represents a moment of hope.",
+        "Yes, across Europe, this wall will fall.",
+        "For it cannot withstand faith; it cannot withstand truth.",
+        "The wall cannot withstand freedom."
+      ]
+    }
+  ]
+}
