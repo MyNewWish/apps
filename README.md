@@ -18,6 +18,10 @@ npm run new-app <name>  start a new app
 
 Each app is one folder in `apps/`, and all pages are made from it. [AGENTS.md](AGENTS.md) explains how to add one. The plan is in [the spec](.scratch/site/spec.md), with its tickets beside it in `.scratch/site/issues/`.
 
+## Put it online
+
+Cloudflare deploys the `release` branch. When `main` is right, open **Actions → Promote to release → Run workflow** on GitHub. It runs all tests and then moves `release` forward to `main`. Never commit to `release` directly.
+
 The apps themselves are made in another repo, which is private.
 
 ## License

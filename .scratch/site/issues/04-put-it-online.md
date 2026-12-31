@@ -10,7 +10,7 @@ The site is at `apps.mynewwish.com`, and mail to `support@mynewwish.com` arrives
 
 ## Acceptance criteria
 
-- [ ] The repo is connected in Cloudflare, and a merge to `main` goes online by itself
+- [ ] The repo is connected in Cloudflare with `release` as its production branch, and "Promote to release" puts `main` online
 - [ ] `https://apps.mynewwish.com` works; `mynewwish.com` still opens the journal
 - [ ] Request logs and analytics are off
 - [ ] A test mail to `support@mynewwish.com` arrived

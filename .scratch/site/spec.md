@@ -35,7 +35,7 @@ One static website. Its home page shows all apps. Every app has the same kind of
 17. As an agent, I want the check to name the file and say what is missing, so that I can fix it at once.
 18. As the developer, I want to add an app without changing the code of the site.
 19. As the developer, I want each app to decide about its own files and how they are checked.
-20. As the developer, I want a merge to go online by itself.
+20. As the developer, I want to decide with one click when what is in `main` goes online.
 21. As the developer, I want a change that breaks an address used by a store or an installed app to be refused.
 22. As the developer, I want to share the code of the site, but not the content of my apps.
 
@@ -43,7 +43,7 @@ One static website. Its home page shows all apps. Every app has the same kind of
 
 ### Site
 
-- Astro, static pages only, on Cloudflare Workers with static assets, at `apps.mynewwish.com`. A merge to `main` goes online. There is no release branch.
+- Astro, static pages only, on Cloudflare Workers with static assets, at `apps.mynewwish.com`. Cloudflare deploys the `release` branch. The action "Promote to release" runs the tests and moves `release` forward to `main`; the developer starts it. (Changed by the developer on 2026-12-30; before, a merge to `main` went online.)
 - No analytics, no cookies, no request logs, nothing loaded from other sites. No page needs JavaScript.
 - Light and dark mode. The font is the one of the phone or computer.
 - The footer has the support address, the journal (`mynewwish.com`) and the source code of the site.

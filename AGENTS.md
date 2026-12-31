@@ -8,7 +8,7 @@ This is the website apps.mynewwish.com. Each app is one folder in `apps/`; the s
 2. Fill in every file of the new folder (see below). Use `apps/sayready/` as the example.
 3. `npm run check` names every file that is missing or wrong. Repeat until it passes.
 4. `npm run dev`, and look at the pages in both languages, light and dark, narrow and wide. Headless Chrome can take the pictures (`--force-dark-mode` for dark; for a narrow page, put it in a frame 375 wide, because the window can't be that small).
-5. `npm test` and `npm run build`, then open a pull request. A merge to `main` goes online by itself.
+5. `npm test` and `npm run build`, then open a pull request. A merge to `main` isn't online yet: the developer runs the action **Promote to release**. Don't run it or push to `release` yourself, unless the developer asks for it.
 
 ## The files of an app
 

@@ -1,0 +1,52 @@
+name: Promote to release
+
+# Puts the site online: moves the release branch forward to main, and Cloudflare deploys release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  promote:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Move release forward
+        run: |
+          # GITHUB_SHA is the commit that was tested, also if main has moved on since.
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Run this on main, not on $GITHUB_REF."
+            exit 1
+          fi
+          if git fetch --quiet origin release 2>/dev/null; then
+            before=$(git rev-parse FETCH_HEAD)
+            if [ "$before" = "$GITHUB_SHA" ]; then
+              echo "release is already at ${GITHUB_SHA::7}. Nothing to promote."
+              exit 0
+            fi
+            if ! git merge-base --is-ancestor "$before" "$GITHUB_SHA"; then
+              echo "::error::release has a commit that main doesn't have. Bring it into main first."
+              exit 1
+            fi
+            git show "$before:apps/addresses.txt" > "$RUNNER_TEMP/before.txt"
+            if grep '^/' "$RUNNER_TEMP/before.txt" | grep -vxFf apps/addresses.txt; then
+              echo "::error::These addresses are online and must stay, but apps/addresses.txt doesn't have them any more."
+              exit 1
+            fi
+          fi
+          # Not forced, so GitHub refuses it if release has moved in the meantime.
+          git push origin "$GITHUB_SHA:refs/heads/release"
+          echo "release is now at ${GITHUB_SHA::7}. Cloudflare deploys it." >> "$GITHUB_STEP_SUMMARY"

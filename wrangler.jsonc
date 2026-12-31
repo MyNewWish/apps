@@ -1,5 +1,5 @@
 // Cloudflare Workers, only static files: `npx wrangler deploy` builds the site and uploads dist/.
-// Cloudflare runs it after each merge to main.
+// Cloudflare runs it for the release branch, which the action "Promote to release" moves forward to main.
 {
   "name": "apps",
   "compatibility_date": "2026-12-01",
