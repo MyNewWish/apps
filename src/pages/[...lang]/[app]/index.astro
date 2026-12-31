@@ -1,0 +1,48 @@
+---
+import Download from '../../../components/Download.astro';
+import Page from '../../../layouts/Page.astro';
+import { appPages, screenshotFile, sizeOf, textOf, topics, type AppPageProps } from '../../../lib/apps.ts';
+import { wordsOn } from '../../../lib/color.ts';
+import { pathOf, words } from '../../../lib/languages.ts';
+
+export const getStaticPaths = appPages;
+
+const { app, language } = Astro.props as AppPageProps;
+const word = words[language];
+const pictures = app.screenshots.map(({ file, alt }) => {
+  const name = screenshotFile(language, file);
+  return { src: `/${app.id}/${name}`, alt: alt[language], ...sizeOf(app, name) };
+});
+---
+
+<Page language={language} page={`/${app.id}/`} title={app.name} description={app.tagline[language]}>
+  <div class="top" style={`--color:${app.color};--on-color:${wordsOn(app.color)}`}>
+    <img class="icon" src={`/${app.id}/icon.png`} alt="" width="112" height="112" />
+    <div>
+      <h1>{app.name}</h1>
+      <p class="tagline">{app.tagline[language]}</p>
+      <Download app={app} language={language} />
+    </div>
+  </div>
+  {
+    pictures.length > 0 && (
+      <section class="pictures" tabindex="0" aria-label={word.pictures}>
+        {pictures.map((picture) => <img {...picture} loading="lazy" />)}
+      </section>
+    )
+  }
+  <div class="reading" set:html={textOf(app, language)} />
+  <ul class="more">
+    {topics.map((topic) => <li><a href={pathOf(language, `/${app.id}/${topic}/`)}>{word[topic]}</a></li>)}
+  </ul>
+</Page>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; margin-bottom: 2rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 1.75rem; background: var(--color); color: var(--on-color); }
+  .top > div { flex: 1 1 min(16rem, 100%); min-width: 0; }
+  .tagline { margin: 0.5rem 0 0; font-size: 1.25rem; line-height: 1.4; }
+  .pictures { display: flex; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; overflow-x: auto; }
+  .pictures img { flex: none; width: auto; height: min(32rem, 75vh); border: 1px solid var(--line); border-radius: 1.5rem; }
+  .more { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+  .more a { display: inline-block; padding: 0.5rem 0; font-weight: 600; }
+</style>

@@ -1,0 +1,28 @@
+{
+  "name": "mynewwish-apps",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run --silent check && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "check": "node scripts/check.ts",
+    "new-app": "node scripts/new-app.ts"
+  },
+  "dependencies": {
+    "astro": "^7.5.5",
+    "marked": "^18.4.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

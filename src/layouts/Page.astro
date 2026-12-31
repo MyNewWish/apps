@@ -1,0 +1,82 @@
+---
+import { languages, languageTags, pathOf, supportAddress, words, type Language } from '../lib/languages.ts';
+
+interface Props {
+  language: Language;
+  /** The address of the page without its language. */
+  page: string;
+  title: string;
+  description: string;
+}
+const { language, page, title, description } = Astro.props;
+const word = words[language];
+const names: Record<Language, string> = { en: 'English', zh: '中文' };
+const full = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={languageTags[language]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={full(pathOf(language, page))} />
+    {languages.map((other) => <link rel="alternate" hreflang={languageTags[other]} href={full(pathOf(other, page))} />)}
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <nav>
+        {page !== '/' && <a href={pathOf(language, '/')}>{word.allApps}</a>}
+        {
+          languages
+            .filter((other) => other !== language)
+            .map((other) => (
+              <a class="language" href={pathOf(other, page)} lang={languageTags[other]} hreflang={languageTags[other]}>{names[other]}</a>
+            ))
+        }
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <a href={`mailto:${supportAddress}`}>{supportAddress}</a>
+      <a href="https://mynewwish.com">{word.journal}</a>
+      <a href="https://github.com/MyNewWish/apps">{word.source}</a>
+      <span>© MyNewWish</span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#ffffff, #141416);
+    --card: light-dark(#f4f4f6, #212125);
+    --text: light-dark(#1b1b1f, #f1f1f4);
+    --quiet: light-dark(#55555e, #b4b4be);
+    --line: light-dark(#d9d9df, #3a3a42);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 1.0625rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    overflow-wrap: anywhere;
+  }
+  header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  nav, footer { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  nav a, footer a { display: inline-block; padding: 0.75rem 0; color: var(--quiet); }
+  nav .language { margin-inline-start: auto; }
+  footer { margin-top: 4rem; padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--quiet); font-size: 0.9375rem; }
+  footer span { padding: 0.75rem 0; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:focus-visible, [tabindex]:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 0.25rem; }
+  h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; }
+  h2 { margin: 2.5rem 0 0.5rem; font-size: 1.375rem; line-height: 1.3; }
+  .reading { max-width: 42rem; }
+  .reading p, .reading ul { margin: 0.5rem 0 1rem; }
+  .icon { display: block; border-radius: 22%; }
+</style>

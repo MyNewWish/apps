@@ -1,0 +1,11 @@
+{
+  "name": "TODO: the name of the app",
+  "tagline": {
+    "en": "TODO: what the app does, in one short sentence",
+    "zh": "TODO: the same in Simplified Chinese"
+  },
+  "color": "TODO: the main color of the app, like #C9284F",
+  "platforms": ["ios", "android"],
+  "stores": { "appStore": null, "googlePlay": null },
+  "screenshots": []
+}

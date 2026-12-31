@@ -1,0 +1,28 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { appPages, textOf, topics, type AppPageProps, type Topic } from '../../../lib/apps.ts';
+import { pathOf, supportAddress, words } from '../../../lib/languages.ts';
+
+export const getStaticPaths = () =>
+  appPages().flatMap(({ params, props }) => topics.map((topic) => ({ params: { ...params, topic }, props: { ...props, topic } })));
+
+const { app, language, topic } = Astro.props as AppPageProps & { topic: Topic };
+const word = words[language];
+---
+
+<Page language={language} page={`/${app.id}/${topic}/`} title={`${word[topic]} – ${app.name}`} description={`${app.name}: ${word[topic]}`}>
+  <p class="app">
+    <img class="icon" src={`/${app.id}/icon.png`} alt="" width="40" height="40" />
+    <a href={pathOf(language, `/${app.id}/`)}>{app.name}</a>
+  </p>
+  <h1>{word[topic]}</h1>
+  <div class="reading">
+    <Fragment set:html={textOf(app, `${topic}.${language}`)} />
+    <h2>{word.contact}</h2>
+    <p>{topic === 'privacy' ? word.privacyQuestions : word.writeUs} <a href={`mailto:${supportAddress}`}>{supportAddress}</a></p>
+  </div>
+</Page>
+
+<style>
+  .app { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0 1.5rem; }
+</style>

@@ -1,0 +1,11 @@
+{
+  "name": "SayReady",
+  "tagline": {
+    "en": "Rehearse your words. Walk in ready.",
+    "zh": "先练好要说的话，再从容开口。"
+  },
+  "color": "#C9284F",
+  "platforms": ["ios", "android"],
+  "stores": { "appStore": null, "googlePlay": null },
+  "screenshots": []
+}

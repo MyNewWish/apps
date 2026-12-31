@@ -1,6 +1,6 @@
 # 02: Privacy and support page for each app
 
-Status: ready-for-agent
+Status: done
 Blocked by: 01
 Spec: `.scratch/site/spec.md`
 
@@ -10,6 +10,6 @@ Every app has a privacy and a support page at addresses that never change, in bo
 
 ## Acceptance criteria
 
-- [ ] `/sayready/privacy/` and `/sayready/support/`, also under `/zh/`
-- [ ] Both are linked from the app page, and show the support address
-- [ ] The list of addresses that must always exist, and a check that fails if one is missing
+- [x] `/sayready/privacy/` and `/sayready/support/`, also under `/zh/`
+- [x] Both are linked from the app page, and show the support address
+- [x] The list of addresses that must always exist, and a check that fails if one is missing

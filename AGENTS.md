@@ -1,0 +1,41 @@
+# Rules and steps for agents
+
+This is the website apps.mynewwish.com. Each app is one folder in `apps/`; the site makes all pages from it. To add or change an app, you never change the code of the site.
+
+## Add an app
+
+1. `npm install`, then `npm run new-app <name>`. The name is the address, such as `apps.mynewwish.com/sayready/`. It can never change, so ask the developer if you don't know it.
+2. Fill in every file of the new folder (see below). Use `apps/sayready/` as the example.
+3. `npm run check` names every file that is missing or wrong. Repeat until it passes.
+4. `npm run dev`, and look at the pages in both languages, light and dark, narrow and wide.
+5. `npm test` and `npm run build`, then open a pull request. A merge to `main` goes online by itself.
+
+## The files of an app
+
+| File | What to write |
+|---|---|
+| `app.json` | `name`; `tagline`: one short sentence; `color`: the main color, like `#C9284F`; `platforms`: `ios`, `android` or both; `stores`: the address in each store, or `null` while the app isn't there (the page then says "Coming soon"); `screenshots`: see below |
+| `en.md`, `zh.md` | Who the app is for, its main features, and which phones it needs |
+| `support.en.md`, `support.zh.md` | Questions that users ask, each as a `##` heading, with the answer |
+| `privacy.en.md`, `privacy.zh.md` | The privacy policy |
+| `icon.png` | Square, 512 × 512 |
+| `screenshots/en-1.png`, `zh-1.png`, … | Upright phone screenshots. Each needs a line in `app.json`: `{ "file": "1", "alt": { "en": "…", "zh": "…" } }`, where `alt` says what the picture shows. The list may be empty until the app is in a store |
+
+- Texts are Markdown with `##` headings, without pictures or HTML. The page adds the title, the icon and the contact address.
+- `zh` is Simplified Chinese. All texts are needed in both languages, and say the same.
+- **Privacy policy:** look up in the app's code what it saves, sends and asks permission for. Don't copy another app's policy and don't guess. If something isn't clear, ask the developer.
+
+## Rules
+
+- **Never change or remove an address.** Stores and installed apps use them for years. `apps/addresses.txt` lists them: add lines, but never change or remove one, also not to make a check pass.
+- Nothing from other sites: no trackers, statistics, fonts or scripts. No page may need JavaScript.
+- No personal data: no private email addresses, names of people or account numbers. The contact is `support@mynewwish.com`.
+- This repo is public. Don't write about unreleased plans, costs or accounts.
+- Plain, short sentences. Don't promise what the app can't do.
+
+## Change the site itself
+
+- All app pages have the same layout. A wish of one app isn't a reason to change it for all; ask the developer.
+- The tests run the commands (`check`, `build`, `new-app`) on made-up apps and look at the result. Write the test first.
+- `npm run typecheck`, `npm test` and `npm run build` must pass.
+- Tickets are in `.scratch/<feature>/issues/`. When one is finished, tick its criteria and set `Status: done`.

@@ -1,0 +1,45 @@
+---
+import Page from '../../layouts/Page.astro';
+import { readApps } from '../../lib/apps.ts';
+import { langParam, languages, pathOf, words, type Language } from '../../lib/languages.ts';
+
+export const getStaticPaths = () => languages.map((language) => ({ params: { lang: langParam(language) }, props: { language } }));
+
+const { language } = Astro.props as { language: Language };
+const word = words[language];
+const apps = readApps();
+---
+
+<Page language={language} page="/" title={word.home} description={word.homeText}>
+  <h1>{word.home}</h1>
+  <p>{word.homeText}</p>
+  <ul>
+    {
+      apps.map((app) => (
+        <li>
+          <img class="icon" src={`/${app.id}/icon.png`} alt="" width="72" height="72" />
+          <div>
+            <h2><a href={pathOf(language, `/${app.id}/`)}>{app.name}</a></h2>
+            <p>{app.tagline[language]}</p>
+            {!app.stores.appStore && !app.stores.googlePlay && <p class="soon">{word.soon}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Page>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  li { position: relative; display: flex; gap: 1rem; padding: 1.25rem; border-radius: 1.25rem; background: var(--card); }
+  li img { flex: none; }
+  h2 { margin: 0; }
+  /* The whole card opens the app; the link itself stays short for screen readers. */
+  h2 a { text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 1.25rem; }
+  h2 a:focus-visible { outline: none; }
+  h2 a:focus-visible::after { outline: 3px solid currentColor; outline-offset: 3px; }
+  li:hover h2 a { text-decoration: underline; }
+  p { margin: 0.25rem 0 0; }
+  .soon { color: var(--quiet); font-size: 0.9375rem; }
+</style>

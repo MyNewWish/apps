@@ -1,0 +1,69 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { marked } from 'marked';
+import { langParam, languages, type Language } from './languages.ts';
+
+export type Platform = 'ios' | 'android';
+export type Translated = Record<Language, string>;
+
+/** The pages that the stores ask for. Their names are part of addresses that never change. */
+export const topics = ['privacy', 'support'] as const;
+export type Topic = (typeof topics)[number];
+
+/** What an author writes in `app.json`. */
+export interface AppFile {
+  name: string;
+  tagline: Translated;
+  color: string;
+  platforms: Platform[];
+  stores: { appStore: string | null; googlePlay: string | null };
+  screenshots: { file: string; alt: Translated }[];
+}
+
+export interface App extends AppFile {
+  /** The name of the folder, and the address of the app on the site. */
+  id: string;
+  folder: string;
+}
+
+/** The folder with one folder for each app. Tests use their own. */
+export const appsFolder = resolve(process.env.APPS_DIR ?? 'apps');
+
+export function appIds(folder = appsFolder): string[] {
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+export function readApps(): App[] {
+  return appIds().map((id) => {
+    const folder = join(appsFolder, id);
+    return { ...(JSON.parse(readFileSync(join(folder, 'app.json'), 'utf8')) as AppFile), id, folder };
+  });
+}
+
+/** One of the app's texts as HTML. */
+export function textOf(app: App, name: string): string {
+  return marked.parse(readFileSync(join(app.folder, `${name}.md`), 'utf8'), { async: false });
+}
+
+export interface AppPageProps {
+  app: App;
+  language: Language;
+}
+
+/** For Astro: a page of every app in every language. */
+export const appPages = () =>
+  readApps().flatMap((app) =>
+    languages.map((language) => ({ params: { lang: langParam(language), app: app.id }, props: { app, language } satisfies AppPageProps })),
+  );
+
+export const screenshotFile = (language: Language, file: string) => `screenshots/${language}-${file}.png`;
+
+/** The size of a PNG, so that the page doesn't jump while its pictures load. */
+export function sizeOf(app: App, picture: string): { width: number; height: number } {
+  const bytes = readFileSync(join(app.folder, picture));
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+}

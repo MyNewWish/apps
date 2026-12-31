@@ -107,7 +107,7 @@ apps/<app>/
 ### Adding an app
 
 - `npm run new-app <name>` makes the folder with everything to fill in.
-- `npm run check` looks at all apps and says, for each problem, the file and what to do: a missing text or language, words left from the template, a missing picture or description of a picture, a wrong store address.
+- `npm run check` looks at all apps and says, for each problem, the file and what to do: a missing text or language, words left from the template, a missing picture or description of a picture, a wrong store address. The screenshots may be missing until the app is in a store. An app that fails the check is not built.
 - `AGENTS.md` has the steps from an empty folder to a pull request, and the rules: never change or remove an address, no trackers, no personal data, both languages.
 - Every pull request runs the check and the build.
 

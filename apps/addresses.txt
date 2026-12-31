@@ -1,0 +1,6 @@
+# Addresses that must exist forever, because the stores or installed apps use them.
+# Add lines, but never change or remove one. The build fails if an address is missing.
+/sayready/privacy/
+/sayready/support/
+/zh/sayready/privacy/
+/zh/sayready/support/
