@@ -92,6 +92,7 @@ describe('the download part of an app', () => {
       waiting: completeApp('Waiting'),
       released: completeApp('Released', { stores: { appStore, googlePlay } }),
       half: completeApp('Half', { stores: { appStore, googlePlay: null } }),
+      web: completeApp('Web', { links: { web: 'https://play.example.com/', itch: 'https://someone.itch.io/game' } }),
       iphone: completeApp('Iphone', { platforms: ['ios'] }),
       yellow: completeApp('Yellow', { color: '#FFE9A8', stores: { appStore, googlePlay } }),
     });
@@ -117,6 +118,19 @@ describe('the download part of an app', () => {
   test('names only the store of the phones that the app is for', () => {
     expect(site.page('/iphone/')).toContain('Coming soon to the App Store');
     expect(site.page('/iphone/')).not.toContain('Google Play');
+  });
+
+  test('can offer the app in the browser and on itch.io, also before it is in a store', () => {
+    expect(site.page('/web/')).toMatch(/<a[^>]*href="https:\/\/play.example.com\/"[^>]*>Open in the browser<\/a>/);
+    expect(site.page('/zh/web/')).toContain('在浏览器中打开');
+    expect(site.page('/web/')).toMatch(/<a[^>]*href="https:\/\/someone.itch.io\/game"[^>]*>itch.io<\/a>/);
+    expect(site.page('/web/')).toContain('Coming soon to the App Store and Google Play');
+  });
+
+  test('the home page says "Coming soon" only for apps that nobody can use yet', () => {
+    const cards = site.page('/').split('<li');
+    expect(cards.find((card) => card.includes('href="/waiting/"'))).toContain('Coming soon');
+    expect(cards.find((card) => card.includes('href="/web/"'))).not.toContain('Coming soon');
   });
 
   test('words on the color of the app can be read', () => {

@@ -5,3 +5,7 @@
 /zh/sayready/privacy/
 /zh/sayready/support/
 /sayready/scenes/v1/index.json
+/bear-bright/privacy/
+/bear-bright/support/
+/zh/bear-bright/privacy/
+/zh/bear-bright/support/

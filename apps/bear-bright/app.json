@@ -1,0 +1,19 @@
+{
+  "name": "Bear Bright",
+  "tagline": {
+    "en": "Turn the wires and light up the town.",
+    "zh": "小熊点灯：转动导线，点亮小镇。"
+  },
+  "color": "#244765",
+  "platforms": ["ios", "android"],
+  "stores": { "appStore": null, "googlePlay": null },
+  "links": {
+    "web": "https://bearbright.mynewwish.com/",
+    "itch": "https://licanhua.itch.io/bear-bright"
+  },
+  "screenshots": [
+    { "file": "1", "alt": { "en": "A level: wire tiles between the power source and a bulb", "zh": "一个关卡：电源和灯泡之间的导线方块" } },
+    { "file": "2", "alt": { "en": "The levels of the map Candy Land with the stars earned", "zh": "糖果乐园地图的关卡和已获得的星星" } },
+    { "file": "3", "alt": { "en": "The Bulb Workshop with four bulb colors", "zh": "灯泡工坊里的四种灯泡颜色" } }
+  ]
+}

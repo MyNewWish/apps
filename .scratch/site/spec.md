@@ -86,12 +86,13 @@ apps/<app>/
   "color": "#C9284F",
   "platforms": ["ios", "android"],
   "stores": { "appStore": null, "googlePlay": null },
+  "links": { "web": "https://…", "itch": "https://….itch.io/…" },
   "screenshots": [{ "file": "1", "alt": { "en": "…", "zh": "…" } }]
 }
 ```
 
 - The name of the folder is the address. Only `a`–`z`, `0`–`9` and `-`. `zh` can't be an app.
-- A store that is `null` shows "Coming soon". With an address, it shows the button.
+- A store that is `null` shows "Coming soon". With an address, it shows the button. `links` is optional and adds buttons for the browser and itch.io. (Added by the developer on 2026-12-30, with the first game.)
 - **All app pages have the same layout.** Only the icon, the one color, the texts and the pictures differ. The site makes sure that words on the color can be read.
 - All texts are needed in both languages.
 - Privacy and support are written for each app, because apps differ. The template starts them with the usual headings and the shared contact.
@@ -119,7 +120,7 @@ apps/<app>/
 ### License
 
 - Code of the site and the template: GNU AGPL v3.
-- Everything in `apps/`: all rights reserved, except the empty template. The README, a file at the top and a file in `apps/` say so.
+- Everything in `apps/`: all rights reserved, except the empty template, and except apps that have their own open license, such as Bear Bright. `apps/LICENSE.md` names them. The README, a file at the top and a file in `apps/` say so.
 
 ## Testing Decisions
 
@@ -134,5 +135,5 @@ apps/<app>/
 
 - Links that open an installed app (`apple-app-site-association`, `assetlinks.json`)
 - Accounts, forms, comments, a newsletter, server code
-- The games and other websites of MyNewWish
+- The website games.mynewwish.com and the journal. A game that is also a phone app, such as Bear Bright, has a page here
 - A common format for the files of the apps

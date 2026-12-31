@@ -17,6 +17,8 @@ export interface AppFile {
   color: string;
   platforms: Platform[];
   stores: { appStore: string | null; googlePlay: string | null };
+  /** Other places where everybody can use the app now. */
+  links?: { web?: string; itch?: string };
   screenshots: { file: string; alt: Translated }[];
 }
 
@@ -53,6 +55,9 @@ export function dataFiles(folder: string): string[] {
     .map((entry) => relative(data, join(entry.parentPath, entry.name)).split(sep).join('/'))
     .sort();
 }
+
+/** Whether everybody can use the app somewhere. */
+export const isAvailable = ({ stores, links }: AppFile) => Boolean(stores.appStore || stores.googlePlay || links?.web || links?.itch);
 
 /** One of the app's texts as HTML. */
 export function textOf(app: App, name: string): string {

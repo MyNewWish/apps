@@ -14,14 +14,14 @@ This is the website apps.mynewwish.com. Each app is one folder in `apps/`; the s
 
 | File | What to write |
 |---|---|
-| `app.json` | `name`; `tagline`: one short sentence; `color`: the main color, like `#C9284F`; `platforms`: `ios`, `android` or both; `stores`: the address in each store, or `null` while the app isn't there (the page then says "Coming soon"), also for a store of phones that the app isn't for; `screenshots`: see below |
+| `app.json` | `name`; `tagline`: one short sentence; `color`: the main color, like `#C9284F`; `platforms`: `ios`, `android` or both; `stores`: the address in each store, or `null` while the app isn't there (the page then says "Coming soon"), also for a store of phones that the app isn't for, and for a closed test, because only testers can open that address; `links` (optional): `web` if it runs in the browser, and `itch` for itch.io; `screenshots`: see below |
 | `en.md`, `zh.md` | Who the app is for, its main features, and which phones it needs |
 | `support.en.md`, `support.zh.md` | Questions that users ask, each as a `##` heading, with the answer |
 | `privacy.en.md`, `privacy.zh.md` | The privacy policy |
 | `icon.png` | Square, 512 × 512 |
 | `data/` (optional) | Files that the app loads, served unchanged: `data/a/b.json` is at `/<app>/a/b.json`. There is no common format. Add the addresses that installed apps use to `apps/addresses.txt` |
 | `check.ts` (optional) | The app's own check of `data/`. `npm run check` runs it in the app's folder. It writes one line for each problem, such as `data/a/b.json: is empty`, and then ends with an exit code other than 0 |
-| `screenshots/en-1.png`, `zh-1.png`, … | Upright phone screenshots. Each needs a line in `app.json`: `{ "file": "1", "alt": { "en": "…", "zh": "…" } }`, where `alt` says what the picture shows. The list may be empty until the app is in a store |
+| `screenshots/en-1.png`, `zh-1.png`, … | Upright phone screenshots. Each needs a line in `app.json`: `{ "file": "1", "alt": { "en": "…", "zh": "…" } }`, where `alt` says what the picture shows. The list may be empty until people can use the app |
 
 - Texts are Markdown with `##` headings, without pictures or HTML. The page adds the title, the icon and the contact address.
 - `zh` is Simplified Chinese. All texts are needed in both languages, and say the same.

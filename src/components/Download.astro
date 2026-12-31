@@ -8,15 +8,19 @@ const stores = [
   { platform: 'ios' as const, name: word.appStore, address: app.stores.appStore, soon: word.soonApple },
   { platform: 'android' as const, name: word.googlePlay, address: app.stores.googlePlay, soon: word.soonGoogle },
 ].filter((store) => app.platforms.includes(store.platform));
-const ready = stores.filter((store) => store.address);
+const ready = [
+  { name: word.web, address: app.links?.web },
+  ...stores,
+  { name: word.itch, address: app.links?.itch },
+].filter((place) => place.address);
 const waiting = stores.filter((store) => !store.address);
 ---
 
 {
   ready.length > 0 && (
     <ul aria-label={word.getIt}>
-      {ready.map((store) => (
-        <li><a href={store.address}>{store.name}</a></li>
+      {ready.map((place) => (
+        <li><a href={place.address}>{place.name}</a></li>
       ))}
     </ul>
   )

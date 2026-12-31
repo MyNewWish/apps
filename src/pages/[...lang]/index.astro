@@ -1,6 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro';
-import { readApps } from '../../lib/apps.ts';
+import { isAvailable, readApps } from '../../lib/apps.ts';
 import { langParam, languages, pathOf, words, type Language } from '../../lib/languages.ts';
 
 export const getStaticPaths = () => languages.map((language) => ({ params: { lang: langParam(language) }, props: { language } }));
@@ -21,7 +21,7 @@ const apps = readApps();
           <div>
             <h2><a href={pathOf(language, `/${app.id}/`)}>{app.name}</a></h2>
             <p>{app.tagline[language]}</p>
-            {!app.stores.appStore && !app.stores.googlePlay && <p class="soon">{word.soon}</p>}
+            {!isAvailable(app) && <p class="soon">{word.soon}</p>}
           </div>
         </li>
       ))

@@ -27,4 +27,4 @@ The apps themselves are made in another repo, which is private.
 ## License
 
 - **Code** of the site, and the `template/` for apps: [GNU AGPL v3](LICENSE).
-- **Everything in `apps/`** (texts, practice scenes, screenshots, icons, characters and names): [© MyNewWish, all rights reserved](apps/LICENSE.md). You may look at it here, but not use it in your own product.
+- **Everything in `apps/`** (texts, practice scenes, screenshots, icons, characters and names): [© MyNewWish, all rights reserved](apps/LICENSE.md), except the parts of Bear Bright, which is open source. You may look at it here, but not use it in your own product.

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import { permanentAddresses, storeAddresses } from './addresses.ts';
-import { appIds, appsFolder, dataFiles, pngSize, screenshotFile, topics } from './apps.ts';
+import { appIds, appsFolder, dataFiles, isAvailable, pngSize, screenshotFile, topics } from './apps.ts';
 import { languages, pageOf, supportAddress } from './languages.ts';
 
 export interface Problem {
@@ -146,10 +146,20 @@ function checkApp(id: string): Problem[] {
       }
     }
 
+    const links: Record<string, { form: RegExp; example: string }> = {
+      web: { form: /^https:\/\/[^\s/]+\.[^\s/]+\//, example: 'https://example.com/' },
+      itch: { form: /^https:\/\/[a-z0-9-]+\.itch\.io\/\S+/, example: 'https://name.itch.io/app' },
+    };
+    for (const [name, address] of Object.entries(app?.links ?? {})) {
+      const link = links[name];
+      if (!link) report(file, `links.${name} isn't known; use ${Object.keys(links).join(' or ')}`);
+      else if (typeof address !== 'string' || !link.form.test(address)) report(file, `links.${name} must look like ${link.example}`);
+    }
+
     const screenshots: any[] = Array.isArray(app?.screenshots) ? app.screenshots : [];
     if (!Array.isArray(app?.screenshots)) report(file, 'screenshots must be a list, which may be empty: []');
-    else if (screenshots.length === 0 && (app?.stores?.appStore || app?.stores?.googlePlay)) {
-      report(file, 'screenshots is empty, but an app in a store needs some');
+    else if (screenshots.length === 0 && app?.stores && isAvailable(app)) {
+      report(file, 'screenshots is empty, but an app that people can use needs some');
     }
     const shown = new Set<string>();
     screenshots.forEach((screenshot, index) => {
