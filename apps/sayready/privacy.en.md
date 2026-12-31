@@ -10,7 +10,9 @@ Nothing. There is no account, and the app doesn’t send us anything.
 
 Your texts, recordings and results are kept on your phone. They leave the app only when you share or export something yourself, for example a recording.
 
-If you make backups of your iPhone, such as with iCloud, Apple’s backup can contain your texts and results. Recordings are never part of a backup. On Android, the app is left out of backups.
+You can also add the voice of another person, who reads your text for you. This recording stays on your phone too. Ask the person before you record or share their voice.
+
+If you make backups of your iPhone, such as with iCloud, Apple’s backup can contain your texts and results. Recordings and uploaded voices are never part of a backup. On Android, the app is left out of backups.
 
 ## When the app uses the internet
 
@@ -30,7 +32,7 @@ None. The app has no ads, no statistics and no tracking.
 
 ## Deleting your data
 
-Delete single recordings in History, or all of them in Settings. If you remove the app, everything in it is deleted from the phone.
+Delete single recordings in History, or all of them in Settings. Voices that you added aren’t deleted with them: delete such a voice where you choose the voice of a practice, or delete the practice. If you remove the app, everything in it is deleted from the phone.
 
 ## Children
 

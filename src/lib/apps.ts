@@ -62,8 +62,9 @@ export const appPages = () =>
 
 export const screenshotFile = (language: Language, file: string) => `screenshots/${language}-${file}.png`;
 
-/** The size of a PNG, so that the page doesn't jump while its pictures load. */
-export function sizeOf(app: App, picture: string): { width: number; height: number } {
-  const bytes = readFileSync(join(app.folder, picture));
+/** The size of a PNG, or undefined if the file is something else. */
+export function pngSize(path: string): { width: number; height: number } | undefined {
+  const bytes = readFileSync(path);
+  if (bytes.length < 24 || bytes.toString('latin1', 1, 4) !== 'PNG') return undefined;
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }

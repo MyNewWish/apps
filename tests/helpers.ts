@@ -11,6 +11,15 @@ export const PNG = Buffer.from(
   'base64',
 );
 
+/** An icon or screenshot that says it has this size. */
+export function picture(width: number, height: number): Buffer {
+  const bytes = Buffer.from(PNG);
+  bytes.writeUInt32BE(width, 16);
+  bytes.writeUInt32BE(height, 20);
+  return bytes;
+}
+export const ICON = picture(512, 512);
+
 export type Files = Record<string, string | Buffer>;
 
 /** A complete app, as its author would write it. */
@@ -31,7 +40,7 @@ export function completeApp(name = 'Sample', json: object = {}): Files {
     'support.zh.md': '## 怎么开始？\n\n打开它。\n',
     'privacy.en.md': 'Last changed: 30 December 2026\n\n## What we collect\n\nNothing.\n',
     'privacy.zh.md': '最后更新：2026 年 12 月 30 日\n\n## 我们收集什么\n\n什么都不收集。\n',
-    'icon.png': PNG,
+    'icon.png': ICON,
     'screenshots/en-1.png': PNG,
     'screenshots/zh-1.png': PNG,
   };

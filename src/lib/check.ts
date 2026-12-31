@@ -2,8 +2,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import { permanentAddresses, storeAddresses } from './addresses.ts';
-import { appIds, appsFolder, screenshotFile, topics } from './apps.ts';
-import { languages } from './languages.ts';
+import { appIds, appsFolder, pngSize, screenshotFile, topics } from './apps.ts';
+import { languages, pageOf, supportAddress } from './languages.ts';
 
 export interface Problem {
   /** Below the folder with all apps. */
@@ -13,8 +13,8 @@ export interface Problem {
 
 /** What is wrong with the name of an app's folder, if anything. */
 export function problemWithId(id: string): string | undefined {
-  if (!/^[a-z0-9-]+$/.test(id)) return 'the name is part of the address, so use only a–z, 0–9 and -';
-  if ((languages as readonly string[]).includes(id)) return 'this name is taken by a language; choose another one';
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) return 'the name is part of the address, so use only a–z and 0–9, with single - between them';
+  if ([...languages, '404', 'index'].includes(id)) return 'this name is taken by the site; choose another one';
   return undefined;
 }
 
@@ -32,7 +32,7 @@ function checkAddresses(): Problem[] {
       .filter((address) => !listed.includes(address))
       .map((address) => ({ file, message: `add the line ${address}` })),
     ...listed
-      .filter((address) => !ids.includes(address.replace(/^\/zh\//, '/').split('/')[1]!))
+      .filter((address) => !ids.includes(pageOf(address).split('/')[1]!))
       .map((address) => ({ file, message: `${address} must exist forever, but its app folder is gone; bring the folder back` })),
   ];
 }
@@ -49,7 +49,7 @@ function checkApp(id: string): Problem[] {
     checkText(`${name}.md`);
   }
   const icon = checkPicture('icon.png');
-  if (icon && icon.width !== icon.height) report('icon.png', `must be square, but is ${icon.width} × ${icon.height}`);
+  if (icon && (icon.width !== 512 || icon.height !== 512)) report('icon.png', `must be 512 × 512, but is ${icon.width} × ${icon.height}`);
   checkAppFile();
   return problems;
 
@@ -58,17 +58,23 @@ function checkApp(id: string): Problem[] {
     const text = readFileSync(join(folder, file), 'utf8');
     if (!text.trim()) return report(file, 'is empty');
     if (text.includes('TODO')) report(file, 'write the text where it says TODO');
+    for (const [address] of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) {
+      if (address !== supportAddress) report(file, `has the email address ${address}; use only ${supportAddress}`);
+    }
     marked.walkTokens(marked.lexer(text), (token) => {
       if (token.type === 'image') report(file, 'has a picture; pictures go into screenshots/');
+      if (token.type === 'link' && !token.href.startsWith('https://') && token.href !== `mailto:${supportAddress}`) {
+        report(file, `has a link to ${token.href}; links must begin with https://`);
+      }
       if (token.type === 'html') report(file, `has HTML (${token.raw.trim()}); use only Markdown`);
     });
   }
 
   function checkPicture(file: string): { width: number; height: number } | undefined {
     if (!existsSync(join(folder, file))) return report(file, 'is missing'), undefined;
-    const bytes = readFileSync(join(folder, file));
-    if (bytes.length < 24 || bytes.toString('latin1', 1, 4) !== 'PNG') return report(file, 'is not a PNG picture'), undefined;
-    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+    const size = pngSize(join(folder, file));
+    if (!size) report(file, 'is not a PNG picture');
+    return size;
   }
 
   function checkAppFile() {
@@ -96,14 +102,14 @@ function checkApp(id: string): Problem[] {
       report(file, 'platforms must be ["ios"], ["android"] or ["ios", "android"]');
     }
     const stores = [
-      { field: 'appStore', platform: 'ios', start: 'https://apps.apple.com/' },
-      { field: 'googlePlay', platform: 'android', start: 'https://play.google.com/store/apps/details?id=' },
+      { field: 'appStore', platform: 'ios', form: /^https:\/\/apps\.apple\.com\/\S*\bid\d+/, example: 'https://apps.apple.com/app/id123456789' },
+      { field: 'googlePlay', platform: 'android', form: /^https:\/\/play\.google\.com\/store\/apps\/details\?id=\w+/, example: 'https://play.google.com/store/apps/details?id=com.example.app' },
     ];
-    for (const { field, platform, start } of stores) {
+    for (const { field, platform, form, example } of stores) {
       const address: unknown = app?.stores?.[field];
       if (address === null) continue;
-      if (typeof address !== 'string' || !address.startsWith(start)) {
-        report(file, `stores.${field} must begin with ${start}, or be null while the app isn't there`);
+      if (typeof address !== 'string' || !form.test(address)) {
+        report(file, `stores.${field} must look like ${example}, or be null while the app isn't there`);
       } else if (!platforms.includes(platform)) {
         report(file, `stores.${field} has an address, but platforms doesn't have "${platform}"`);
       }
@@ -121,7 +127,8 @@ function checkApp(id: string): Problem[] {
       for (const language of languages) {
         const picture = screenshotFile(language, screenshot.file);
         shown.add(picture);
-        checkPicture(picture);
+        const size = checkPicture(picture);
+        if (size && size.width > size.height) report(picture, 'must be an upright phone screenshot');
       }
     });
     if (!existsSync(join(folder, 'screenshots'))) return;

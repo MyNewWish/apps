@@ -10,6 +10,8 @@ TODO: every kind of data that leaves the phone, or "Nothing".
 
 TODO
 
+TODO: is it part of the phone's backup, such as iCloud?
+
 ## When the app uses the internet
 
 TODO: when, which address, and what it sends

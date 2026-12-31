@@ -1,7 +1,7 @@
 import { appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { PNG, appsFolder, build, buildFolder, completeApp } from './helpers.ts';
+import { ICON, PNG, appsFolder, build, buildFolder, completeApp } from './helpers.ts';
 
 describe('the site made from two app folders', () => {
   let site: ReturnType<typeof build>;
@@ -33,7 +33,7 @@ describe('the site made from two app folders', () => {
     expect(site.page('/first/')).toMatch(/<img[^>]*src="\/first\/screenshots\/en-1.png"[^>]*alt="The first page"/);
     expect(site.page('/zh/first/')).toMatch(/<img[^>]*src="\/first\/screenshots\/zh-1.png"[^>]*alt="第一页"/);
     expect(site.bytes('/first/screenshots/zh-1.png').equals(PNG)).toBe(true);
-    expect(site.bytes('/first/icon.png').equals(PNG)).toBe(true);
+    expect(site.bytes('/first/icon.png').equals(ICON)).toBe(true);
   });
 
   test('every app has a privacy and a support page in both languages, linked from its page', () => {

@@ -7,6 +7,12 @@ export const languageTags: Record<Language, string> = { en: 'en', zh: 'zh-Hans' 
 /** English pages are at the top, all others under their language. */
 export const pathOf = (language: Language, page: string) => (language === 'en' ? page : `/${language}${page}`);
 
+/** The page without its language: the reverse of `pathOf`. */
+export const pageOf = (path: string) => {
+  const language = languages.find((language) => language !== 'en' && path.startsWith(`/${language}/`));
+  return language ? path.slice(language.length + 1) : path;
+};
+
 /** The language of a page as the `[...lang]` part of its address. */
 export const langParam = (language: Language) => (language === 'en' ? undefined : language);
 

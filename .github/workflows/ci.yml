@@ -13,6 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: No permanent address was removed from the list
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE"
+          git show "$BASE:apps/addresses.txt" > /tmp/before.txt || exit 0
+          ! grep '^/' /tmp/before.txt | grep -vxFf apps/addresses.txt
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

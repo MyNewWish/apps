@@ -17,7 +17,6 @@ const permanentAddresses: AstroIntegration = {
 export default defineConfig({
   site: 'https://apps.mynewwish.com',
   output: 'static',
-  trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   integrations: [permanentAddresses],

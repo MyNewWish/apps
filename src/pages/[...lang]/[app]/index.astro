@@ -1,7 +1,8 @@
 ---
+import { join } from 'node:path';
 import Download from '../../../components/Download.astro';
 import Page from '../../../layouts/Page.astro';
-import { appPages, screenshotFile, sizeOf, textOf, topics, type AppPageProps } from '../../../lib/apps.ts';
+import { appPages, pngSize, screenshotFile, textOf, topics, type AppPageProps } from '../../../lib/apps.ts';
 import { wordsOn } from '../../../lib/color.ts';
 import { pathOf, words } from '../../../lib/languages.ts';
 
@@ -11,7 +12,8 @@ const { app, language } = Astro.props as AppPageProps;
 const word = words[language];
 const pictures = app.screenshots.map(({ file, alt }) => {
   const name = screenshotFile(language, file);
-  return { src: `/${app.id}/${name}`, alt: alt[language], ...sizeOf(app, name) };
+  // With its size, the page doesn't jump while the pictures load.
+  return { src: `/${app.id}/${name}`, alt: alt[language], ...pngSize(join(app.folder, name)) };
 });
 ---
 
@@ -38,7 +40,7 @@ const pictures = app.screenshots.map(({ file, alt }) => {
 </Page>
 
 <style>
-  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; margin-bottom: 2rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 1.75rem; background: var(--color); color: var(--on-color); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; margin-bottom: 2rem; padding: min(clamp(1.5rem, 5vw, 3rem), 7vw); border-radius: 1.75rem; background: var(--color); color: var(--on-color); }
   .top > div { flex: 1 1 min(16rem, 100%); min-width: 0; }
   .tagline { margin: 0.5rem 0 0; font-size: 1.25rem; line-height: 1.4; }
   .pictures { display: flex; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; overflow-x: auto; }
