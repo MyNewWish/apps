@@ -53,6 +53,13 @@ describe('the site made from two app folders', () => {
     }
   });
 
+  test('an unknown address gets a page in both languages that leads to all apps', () => {
+    const page = site.page('/404.html');
+    expect(page).toContain('This page doesn’t exist');
+    expect(page).toContain('没有这个页面');
+    expect(page).toContain('href="/zh/"');
+  });
+
   test('no page has a script or loads something from another site', () => {
     const pages = site.addresses().filter((address) => address.endsWith('/'));
     expect(pages).toContain('/zh/first/');
